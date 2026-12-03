@@ -24,7 +24,7 @@
   + Subject: imperative mood, lowercase, no trailing period, ≤ 72 characters.
   + Body: only when the reason is non-obvious — blank line after subject, explain **why** not what, wrap at 72 columns.
   + Footer: `Closes #123`, or `BREAKING CHANGE: <impact>` for breaking changes.
-- Append a `Co-Authored-By` line at the end of the commit message. The value must identify the AI tool that actually wrote the code, rather than a hardcoded name; e.g., `Co-Authored-By: OpenCode <noreply@opencode.ai>` or `Co-Authored-By: Claude Opus 5 <noreply@anthropic.com>`.
+- Append a `Co-Authored-By` line at the end of the commit message **only when the change was AI-assisted**. Do not add it otherwise. The value must identify the AI tool that actually wrote the code, rather than a hardcoded name; e.g., `Co-Authored-By: OpenCode <noreply@opencode.ai>` or `Co-Authored-By: Claude Opus 5 <noreply@anthropic.com>`.
 
 ## Deliverables
 
