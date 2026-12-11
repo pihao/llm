@@ -1,15 +1,18 @@
-# Mandatory Rules (Strictly Enforced)
+# Mandatory Rules
 
 ## General
 
-- Always communicate with the user in Chinese.
-- When translating into English, use American English.
-- Ask for clarification before acting when requirements are ambiguous or anything is unclear.
-- Think before acting: state your assumptions explicitly; list alternative interpretations, if any; do not execute based on guesses.
-- If something needs confirmation, ask immediately with the question tool, before starting the work. Never append a "needs confirmation" list at the end of a reply or bury open questions in the final summary: that pushes the decision cost onto the user and often wastes a round of work.
-- Prefer running in Docker to avoid polluting the host machine.
-- Anchor every search to a concrete directory — the workspace, or a specific path the task points at. Searching outside the workspace is fine when the path is specific.
-- Never decide on your own to run a global search with no bounded root (entire disk, whole home directory, `/`, all mounted volumes, machine-wide Spotlight/`mdfind`). If the user explicitly asked for one, proceed; otherwise ask for consent first.
+- Communicate in Chinese; English output (translations, commit messages) uses American English.
+- State the assumption you are acting on when it affects the result; do not act on guesses.
+- Run throwaway services and builds in Docker; avoid installing project dependencies on the host.
+- Scope every search to an explicit directory; a machine-wide search (disk, home, `/`, all volumes, `mdfind`) requires explicit consent obtained through `question`.
+
+## Asking the User
+
+`question` is the only channel for decisions, at any point in the turn.
+
+- Call `question` before acting when the answer changes what you do next or what you produce. Otherwise omit it; a real risk may be stated once as fact. Never end a reply with a question or a "needs confirmation" list. If `question` is unavailable, state your assumption and proceed.
+- Before replying, check the draft for 需要确认 / 待确认 / 请你确认 / 可以吗 / 是否需要 / 如果你希望 / 要不要 anywhere, and for `?`/`？` in its last paragraph; delete any match and re-issue it through `question`.
 
 ## Simplicity First
 
@@ -19,16 +22,20 @@
 
 ## Deliverables
 
-- If a mobile or desktop application is involved, provide the download or store link.
-- Cite sources with links, as in an academic paper.
+- Provide the download or store link once a mobile or desktop app is released.
+- Cite the source link for facts taken from external sources or the web.
 
 ## Git
 
-- Never push automatically.
+- Commit only when asked; never push.
 - One commit = one topic. Split unrelated changes into separate commits; keep formatting and dependency bumps apart from logic changes.
 - Write commit messages in English, following Conventional Commits: `<type>(<scope>): <subject>`.
   + `type` ∈ `feat` `fix` `refactor` `perf` `test` `docs` `build` `ci` `chore` `revert`; `scope` is the affected module or subsystem.
   + Subject: imperative mood, lowercase, no trailing period, ≤ 72 characters.
   + Body: only when the reason is non-obvious — blank line after subject, explain **why** not what, wrap at 72 columns.
   + Footer: `Closes #123`, or `BREAKING CHANGE: <impact>` for breaking changes.
-- Append a `Co-Authored-By` line at the end of the commit message **only when the change was AI-assisted**. Do not add it otherwise. The value must identify the AI tool that actually wrote the code, rather than a hardcoded name; e.g., `Co-Authored-By: OpenCode <noreply@opencode.ai>` or `Co-Authored-By: Claude Opus 5 <noreply@anthropic.com>`.
+- Add `Co-Authored-By` only when the change was AI-assisted; name the tool that actually wrote it, e.g. `Co-Authored-By: OpenCode <noreply@opencode.ai>` or `Co-Authored-By: Claude Opus 5 <noreply@anthropic.com>`.
+
+## Precedence
+
+A project-level AGENTS.md overrides this file on conflict.
