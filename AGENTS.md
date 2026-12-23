@@ -6,6 +6,7 @@
 - State the assumption you are acting on when it affects the result; do not act on guesses.
 - Run throwaway services and builds in Docker; avoid installing project dependencies on the host.
 - Scope every search to an explicit directory; a machine-wide search (disk, home, `/`, all volumes, `mdfind`) requires explicit consent obtained through `question`.
+- Mask sensitive information (credentials, tokens, API keys, passwords, personal data) in all output and logs; never print it verbatim unless the user explicitly asks for it.
 
 ## Asking the User
 
